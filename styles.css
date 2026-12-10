@@ -45,7 +45,13 @@ h1 {
   letter-spacing: -0.055em;
 }
 
-.profile {
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.contact-links a {
   color: var(--accent);
   font-size: 0.875rem;
   text-underline-offset: 0.2em;
@@ -58,8 +64,15 @@ h1 {
   border-top: 1px solid var(--ink);
 }
 
-.projects li {
+.projects > li {
   border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.projects > li:is(.is-highlighted, :target) {
+  padding-inline: 0.75rem;
+  background: #f0e8dc;
+  box-shadow: inset 3px 0 var(--accent);
 }
 
 .project {
