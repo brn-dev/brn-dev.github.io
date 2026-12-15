@@ -75,11 +75,19 @@ h1 {
   box-shadow: inset 3px 0 var(--accent);
 }
 
-.project {
+.project,
+.app-project {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 1rem;
+}
+
+.app-project > .project {
+  display: block;
+}
+
+.project {
   padding: 1.125rem 0;
   color: inherit;
   text-decoration: none;
