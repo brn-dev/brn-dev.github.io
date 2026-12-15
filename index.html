@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dominik Baron's projects in robot learning, music, and fractals.">
   <title>Dominik Baron</title>
+  <link rel="canonical" href="https://brn-dev.github.io/">
   <link rel="stylesheet" href="styles.css">
   <script src="highlights.js" defer></script>
+  <script src="assets/share.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +96,38 @@
         </a>
       </li>
     </ul>
+
+    <details id="qr" hidden>
+      <summary title="Share via QR code" aria-label="Share via QR code">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 13v4h4v4h4M18 14h4M13 21h2"/>
+        </svg>
+        <span>Share via QR code</span>
+      </summary>
+      <div class="qr-panel">
+        <div class="qr-controls">
+          <label for="qr-target">Link to</label>
+          <select id="qr-target">
+            <option value="">Homepage</option>
+            <optgroup label="Direct project links"></optgroup>
+          </select>
+          <fieldset id="qr-highlights">
+            <legend>Highlight projects (optional)</legend>
+          </fieldset>
+          <a id="qr-download" download hidden>Download QR code
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+          </a>
+        </div>
+        <div class="qr-card" aria-live="polite">
+          <strong id="qr-title"></strong>
+          <span id="qr-subtitle"></span>
+          <img id="qr-image" width="216" height="216" alt="QR code">
+          <a id="qr-url" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </details>
   </main>
 </body>
 </html>
