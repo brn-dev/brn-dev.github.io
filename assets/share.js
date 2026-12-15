@@ -51,6 +51,64 @@
     };
   }
 
+  function captionedPng(qr) {
+    const card = document.createElement('canvas');
+    const ctx = card.getContext('2d');
+    // Lay out a full-width preview card, independent of the phone's screen size.
+    const width = 360;
+    const textWidth = width - 36;
+    const qrSize = 216;
+    const scale = qr.width / qrSize;
+    let y = 24;
+
+    function caption(element) {
+      const style = getComputedStyle(element);
+      const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const lineHeight = parseFloat(style.lineHeight);
+      ctx.font = font;
+      const lines = [];
+      let line = '';
+      for (const part of element.textContent.split(/(?=[ /?&,])/)) {
+        if (line && ctx.measureText(line + part).width > textWidth) {
+          lines.push(line);
+          line = '';
+        }
+        line += line ? part : part.trimStart();
+      }
+      lines.push(line);
+
+      const top = y;
+      y += lines.length * lineHeight + 6;
+      return () => {
+        ctx.font = font;
+        ctx.fillStyle = style.color;
+        lines.forEach((text, i) => {
+          ctx.fillText(text, width / 2, top + (i + 0.5) * lineHeight, textWidth);
+        });
+      };
+    }
+
+    const drawTitle = caption(document.getElementById('qr-title'));
+    const drawSubtitle = caption(document.getElementById('qr-subtitle'));
+    const qrTop = y;
+    y += qrSize + 6;
+    const drawUrl = caption(link);
+
+    card.width = Math.round(width * scale);
+    card.height = Math.ceil((y - 6 + 24) * scale);
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, card.width, card.height);
+    // Copy the original pixels, including the white border, before scaling the text.
+    ctx.drawImage(qr, (card.width - qr.width) / 2, Math.round(qrTop * scale));
+    ctx.scale(scale, scale);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    drawTitle();
+    drawSubtitle();
+    drawUrl();
+    return card.toDataURL();
+  }
+
   function render() {
     const { title, subtitle, url } = destination();
     document.getElementById('qr-title').textContent = title;
@@ -77,7 +135,8 @@
     context.translate(4 * cell, 4 * cell);
     code.renderTo2dContext(context, cell);
 
-    image.src = download.href = canvas.toDataURL();
+    image.src = canvas.toDataURL();
+    download.href = captionedPng(canvas);
     download.download = (title + '-' + subtitle).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
     download.hidden = false;
   }
