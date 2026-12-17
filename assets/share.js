@@ -28,11 +28,18 @@
     highlights.append(label);
 
     for (const link of project.querySelectorAll('a.project, h2 a, .project-actions a')) {
-      const url = new URL(link.getAttribute('href'), homepage);
-      const type = link.type === 'application/pdf' ? 'PDF' : url.hostname === 'github.com' ? 'GitHub' : '';
-      const option = new Option(type ? `${name} (${type})` : name, url.href);
+      const option = new Option();
       option.dataset.title = name;
-      option.dataset.type = type;
+      function updateOption() {
+        const url = new URL(link.getAttribute('href'), homepage);
+        const type = link.type === 'application/pdf' ? 'PDF' : url.hostname === 'github.com' ? 'GitHub' : link.title;
+        option.text = type ? `${name} (${type})` : name;
+        option.value = url.href;
+        option.dataset.type = type;
+        if (option.selected && panel.open) render();
+      }
+      updateOption();
+      link.addEventListener('trackchange', updateOption);
       target.querySelector('optgroup').append(option);
     }
   }

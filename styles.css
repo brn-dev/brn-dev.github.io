@@ -75,16 +75,12 @@ h1 {
   box-shadow: inset 3px 0 var(--accent);
 }
 
-.project,
+article.project,
 .app-project {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 1rem;
-}
-
-.app-project > .project {
-  display: block;
 }
 
 .project {
@@ -281,5 +277,17 @@ figcaption {
 @media (max-width: 36rem) {
   .featured {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 27rem) {
+  #z2-plus-c {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 1.125rem;
+  }
+
+  #z2-plus-c .project-actions a {
+    flex: 1;
   }
 }
